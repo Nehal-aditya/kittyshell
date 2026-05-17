@@ -3,7 +3,6 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"io"
 	"os"
 	"os/exec"
 	"os/user"
@@ -271,4 +270,371 @@ func printExit() {
 	fmt.Println(cyan("║") + magenta("   Thanks for using KittyShell! 👋    ") + cyan("║"))
 	fmt.Println(cyan("╚════════════════════════════════════════╝"))
 	fmt.Println()
+}
+
+// File and Directory Handlers
+
+func handleLS(parts []string) {
+	path := "."
+	if len(parts) > 1 {
+		path = parts[1]
+	}
+
+	entries, err := os.ReadDir(path)
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+
+	fmt.Println()
+	for _, entry := range entries {
+		if entry.IsDir() {
+			fmt.Printf("  %s%-40s%s\n", cyan("[DIR]"), magenta(entry.Name()), "")
+		} else {
+			info, _ := entry.Info()
+			fmt.Printf("  %s%-40s%s %s\n", green("[FILE]"), entry.Name(), yellow(formatSize(info.Size())), "")
+		}
+	}
+	fmt.Println()
+}
+
+func handleEcho(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: echo requires text"))
+		return
+	}
+	text := strings.Join(parts[1:], " ")
+	fmt.Println(cyan(text))
+}
+
+func handleMkdir(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: mkdir requires a directory name"))
+		return
+	}
+	err := os.Mkdir(parts[1], 0755)
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ Directory created: " + parts[1]))
+}
+
+func handleRmdir(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: rmdir requires a directory name"))
+		return
+	}
+	err := os.Remove(parts[1])
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ Directory removed: " + parts[1]))
+}
+
+func handleRm(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: rm requires a filename"))
+		return
+	}
+	err := os.Remove(parts[1])
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ File deleted: " + parts[1]))
+}
+
+func handleCopy(parts []string) {
+	if len(parts) < 3 {
+		fmt.Println(red("Error: copy requires source and destination"))
+		return
+	}
+	src, dst := parts[1], parts[2]
+
+	data, err := os.ReadFile(src)
+	if err != nil {
+		fmt.Println(red("Error reading source: " + err.Error()))
+		return
+	}
+
+	err = os.WriteFile(dst, data, 0644)
+	if err != nil {
+		fmt.Println(red("Error writing destination: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ File copied: " + src + " → " + dst))
+}
+
+func handleMove(parts []string) {
+	if len(parts) < 3 {
+		fmt.Println(red("Error: move requires source and destination"))
+		return
+	}
+	src, dst := parts[1], parts[2]
+
+	err := os.Rename(src, dst)
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ File moved: " + src + " → " + dst))
+}
+
+func handleTouch(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: touch requires a filename"))
+		return
+	}
+
+	file, err := os.Create(parts[1])
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	defer file.Close()
+	fmt.Println(green("✓ File created: " + parts[1]))
+}
+
+func handleCat(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: cat requires a filename"))
+		return
+	}
+
+	data, err := os.ReadFile(parts[1])
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(string(data))
+}
+
+func handleWhoami() {
+	user, err := user.Current()
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(cyan("User: " + user.Username))
+	fmt.Println(cyan("UID: " + user.Uid))
+}
+
+func handleHostname() {
+	hostname, err := os.Hostname()
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(cyan("Hostname: " + hostname))
+}
+
+func handleEnv() {
+	envVars := os.Environ()
+	fmt.Println()
+	for _, env := range envVars {
+		parts := strings.SplitN(env, "=", 2)
+		if len(parts) == 2 {
+			fmt.Printf("  %s%s%s = %s\n", magenta("["), yellow(parts[0]), magenta("]"), cyan(parts[1]))
+		}
+	}
+	fmt.Println()
+}
+
+func handleFind(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: find requires a path"))
+		return
+	}
+
+	path := parts[1]
+	pattern := ""
+	if len(parts) > 2 {
+		pattern = parts[2]
+	}
+
+	fmt.Println()
+	filepath.WalkDir(path, func(filePath string, d os.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+
+		if pattern == "" || strings.Contains(filePath, pattern) {
+			if d.IsDir() {
+				fmt.Printf("  %s %s\n", cyan("[DIR]"), filePath)
+			} else {
+				fmt.Printf("  %s %s\n", green("[FILE]"), filePath)
+			}
+		}
+		return nil
+	})
+	fmt.Println()
+}
+
+func handleGrep(parts []string) {
+	if len(parts) < 3 {
+		fmt.Println(red("Error: grep requires text and filename"))
+		return
+	}
+
+	searchText := parts[1]
+	filePath := parts[2]
+
+	data, err := os.ReadFile(filePath)
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+
+	lines := strings.Split(string(data), "\n")
+	fmt.Println()
+	for i, line := range lines {
+		if strings.Contains(strings.ToLower(line), strings.ToLower(searchText)) {
+			fmt.Printf("  %s Line %d: %s\n", green("✓"), i+1, yellow(line))
+		}
+	}
+	fmt.Println()
+}
+
+func handleHistory() {
+	fmt.Println()
+	for i, cmd := range commandHistory {
+		fmt.Printf("  %s%-4d%s %s\n", magenta("["), i+1, magenta("]"), cyan(cmd))
+	}
+	fmt.Println()
+}
+
+func handleWc(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: wc requires a filename"))
+		return
+	}
+
+	data, err := os.ReadFile(parts[1])
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+
+	lines := strings.Split(string(data), "\n")
+	words := strings.Fields(string(data))
+	chars := len(data)
+
+	fmt.Println()
+	fmt.Printf("  %sLines%s   : %s\n", cyan("["), cyan("]"), yellow(strconv.Itoa(len(lines))))
+	fmt.Printf("  %sWords%s   : %s\n", cyan("["), cyan("]"), yellow(strconv.Itoa(len(words))))
+	fmt.Printf("  %sChars%s   : %s\n", cyan("["), cyan("]"), yellow(strconv.Itoa(chars)))
+	fmt.Println()
+}
+
+func handleTree(parts []string) {
+	path := "."
+	if len(parts) > 1 {
+		path = parts[1]
+	}
+
+	fmt.Println()
+	printTreeDir(path, 0)
+	fmt.Println()
+}
+
+func printTreeDir(path string, depth int) {
+	entries, err := os.ReadDir(path)
+	if err != nil {
+		return
+	}
+
+	for i, entry := range entries {
+		indent := strings.Repeat("  ", depth)
+		isLast := i == len(entries)-1
+		prefix := "├─"
+		if isLast {
+			prefix = "└─"
+		}
+
+		if entry.IsDir() {
+			fmt.Printf("%s%s %s/\n", indent, prefix, magenta(entry.Name()))
+			nextPath := filepath.Join(path, entry.Name())
+			printTreeDir(nextPath, depth+1)
+		} else {
+			fmt.Printf("%s%s %s\n", indent, prefix, cyan(entry.Name()))
+		}
+	}
+}
+
+func handleZip(parts []string) {
+	if len(parts) < 3 {
+		fmt.Println(red("Error: zip requires destination and files"))
+		return
+	}
+	dst := parts[1]
+	files := parts[2:]
+
+	cmd := exec.Command("powershell", "-Command",
+		fmt.Sprintf(`Compress-Archive -Path %s -DestinationPath %s`,
+			strings.Join(files, ","), dst))
+	err := cmd.Run()
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ Archive created: " + dst))
+}
+
+func handleUnzip(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: unzip requires a filename"))
+		return
+	}
+
+	src := parts[1]
+	dst := "."
+	if len(parts) > 2 {
+		dst = parts[2]
+	}
+
+	cmd := exec.Command("powershell", "-Command",
+		fmt.Sprintf(`Expand-Archive -Path %s -DestinationPath %s`, src, dst))
+	err := cmd.Run()
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ Archive extracted to: " + dst))
+}
+
+func handlePing(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: ping requires a hostname"))
+		return
+	}
+	executeCommand("cmd", "/c", "ping", parts[1])
+}
+
+func handleKill(parts []string) {
+	if len(parts) < 2 {
+		fmt.Println(red("Error: kill requires a process ID"))
+		return
+	}
+	cmd := exec.Command("taskkill", "/PID", parts[1], "/F")
+	err := cmd.Run()
+	if err != nil {
+		fmt.Println(red("Error: " + err.Error()))
+		return
+	}
+	fmt.Println(green("✓ Process terminated: " + parts[1]))
+}
+
+func formatSize(bytes int64) string {
+	units := []string{"B", "KB", "MB", "GB"}
+	size := float64(bytes)
+	unitIndex := 0
+
+	for size >= 1024 && unitIndex < len(units)-1 {
+		size /= 1024
+		unitIndex++
+	}
+
+	return fmt.Sprintf("%.1f%s", size, units[unitIndex])
 }
