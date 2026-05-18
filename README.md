@@ -1,6 +1,21 @@
-# 🐱 KittyShell - Futuristic CLI Shell
+# 🐱 KittyShell - Modern Futuristic CLI Shell
 
-A comprehensive, feature-rich command-line shell written in Go. A sleek and powerful terminal experience with 30+ built-in commands and futuristic cat-themed aesthetic.
+A comprehensive, feature-rich command-line shell written in Go with modern Claude Code-inspired design. KittyShell combines sophisticated ANSI block art styling with powerful terminal UI design patterns to create a professional, visually appealing shell experience.
+
+## ✨ Features
+
+- 🎨 **Modern ANSI Block Art UI** - Claude Code-inspired professional design with box-drawing characters
+- ⚡ **30+ Built-in Commands** - File operations, system info, utilities, and more
+- 📊 **Styled Output** - Tables, panels, and formatted displays for all output
+- 🎯 **Keyboard-First Design** - Efficient terminal navigation and interaction
+- 📁 **Complete File Management** - Create, copy, move, delete, and view files
+- 🌳 **Directory Tree Visualization** - Beautiful tree display of directory structure
+- 🔍 **Advanced Search & Filter** - Find files and grep through contents with styled output
+- 📈 **Rich Data Display** - Statistics, analytics, and formatted information
+- 🌐 **Network Tools** - Ping, IP configuration management
+- 📦 **Archive Support** - Zip and unzip file operations
+- 📜 **Command History** - Track and display all executed commands
+- 🔧 **System Integration** - Direct access to Windows command ecosystem
 
 ## Features
 
@@ -26,6 +41,37 @@ go build -o kittyshell.exe
 ```bash
 ./kittyshell.exe
 ```
+
+## Design Inspiration
+
+KittyShell follows modern CLI design principles inspired by:
+- **Claude Code CLI** - Professional box-drawing and styling with 3D beveled effects
+- **Charm Bracelet** - Go's leading TUI/CLI framework (Bubble Tea, Lip Gloss)
+- **Rich** - Python's approach to terminal styling and color management
+- **Modern Terminal Applications** - Professional, user-friendly interfaces
+
+### 3D Block Art Aesthetic
+
+KittyShell uses a sophisticated 3D beveled design with:
+- **Light-colored top borders** (▄▀) for highlight/beveled effect on all panels
+- **Dark-colored bottom/shadow** (▄▀) for depth and shadow effects
+- **Semantic color mapping**:
+  - **Cyan** - Structure, borders, and framework
+  - **Light Cyan** - Primary borders and 3D highlights
+  - **Dark Cyan** - Inner padding for visual depth
+  - **Green** - Success messages and files
+  - **Yellow** - Data, statistics, and metadata
+  - **Blue** - Headers, categories, and accents
+  - **Magenta** - Directories and primary content
+  - **Gray** - Shadow effects on bottom borders
+
+The design emphasizes:
+- **Visual Hierarchy** - Clear organization with 3D-styled boxes, separators, and sections
+- **Depth Perception** - Beveled edges create a layered, modern aesthetic
+- **Color Coding** - Semantic colors guide visual understanding
+- **Progressive Disclosure** - Complex information revealed progressively
+- **Keyboard Efficiency** - All features accessible via keyboard
+- **Responsive Layout** - Adapts to terminal width while maintaining visual integrity
 
 ## Command Categories
 
@@ -91,39 +137,53 @@ go build -o kittyshell.exe
 | `clear` / `cls` | Clear the screen |
 | `exit` / `quit` | Exit the shell |
 
-## Examples
+## Modern UI Examples
 
-```bash
-# Navigate and explore
-cd ~/projects
-ls
-tree
+### Welcome Screen
+```
+╔═══════════════════════════════════════════════════════════════════╗
+║ ███████████████████████████████████████████████████████           ║
+║ ███  ██  ███  ████████  ███  ██   ██  █████   ███  ███           ║
+║ ██   ██  ██    ██        ██   ████ ██  ██  ██  ██                ║
+║ ██   ██  ██    ██████    ██   ██ ██ ██  █████   ███              ║
+║ ██   ██  ██    ██        ██   ██  ███   ██  ██    ███            ║
+║ ███████████████████████████████████████████████████████           ║
+║                                                                   ║
+║                 v1.0  ·  Futuristic CLI Shell                    ║
+║                                                                   ║
+╠═══════════════════════════════════════════════════════════════════╣
+║ ▶ Press Ctrl+H for help  │  Type 'help' for commands             ║
+╚═══════════════════════════════════════════════════════════════════╝
+```
 
-# Create and manage files
-touch README.md
-echo "Hello KittyShell!" > hello.txt
-cat hello.txt
-cp hello.txt hello-backup.txt
-mv hello-backup.txt backup/
+### File Listing
+```
+╭──────────────────────────────────────────────────────────────╮
+│  TYPE  │  NAME                    │  SIZE                   │
+├──────────────────────────────────────────────────────────────┤
+│ DIR    │ projects/                │                         │
+│ FILE   │ README.md                │ 2.5KB                   │
+│ FILE   │ main.go                  │ 18.3KB                  │
+╰──────────────────────────────────────────────────────────────╯
+```
 
-# Search files
-find . go
-grep "main" main.go
+### Search Results
+```
+╔════════════════════════════════════════════════════════════════╗
+║  Search results for: "function"                                ║
+╠════════════════════════════════════════════════════════════════╣
+║ [ 12]  func handleLS(parts []string) {
+║ [ 45]  func handleGrep(parts []string) {
+║ [ 89]  func printWelcome() {
+╠════════════════════════════════════════════════════════════════╣
+║  Found: 3                                                      ║
+╚════════════════════════════════════════════════════════════════╝
+```
 
-# System info
-whoami
-hostname
-ipconfig
-
-# Text analysis
-wc main.go
-
-# Archive operations
-zip backup.zip main.go README.md
-unzip backup.zip extracted/
-
-# View history
-history
+### Prompt Design
+```
+╭─ ~/projects/kittyshell ─╮
+╰→ 
 ```
 
 ## Requirements

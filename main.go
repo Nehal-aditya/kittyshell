@@ -15,12 +15,16 @@ import (
 )
 
 var (
-	cyan    = color.New(color.FgCyan, color.Bold).SprintFunc()
-	magenta = color.New(color.FgMagenta).SprintFunc()
-	green   = color.New(color.FgGreen).SprintFunc()
-	yellow  = color.New(color.FgYellow).SprintFunc()
-	red     = color.New(color.FgRed).SprintFunc()
-	blue    = color.New(color.FgBlue).SprintFunc()
+	cyan      = color.New(color.FgCyan, color.Bold).SprintFunc()
+	lightCyan = color.New(color.FgCyan).SprintFunc()
+	darkCyan  = color.New(color.FgBlack, color.BgCyan).SprintFunc()
+	magenta   = color.New(color.FgMagenta).SprintFunc()
+	green     = color.New(color.FgGreen).SprintFunc()
+	yellow    = color.New(color.FgYellow).SprintFunc()
+	red       = color.New(color.FgRed).SprintFunc()
+	blue      = color.New(color.FgBlue).SprintFunc()
+	white     = color.New(color.FgWhite).SprintFunc()
+	gray      = color.New(color.FgBlack, color.Bold).SprintFunc()
 )
 
 var commandHistory []string
@@ -33,10 +37,30 @@ func main() {
 
 func printWelcome() {
 	fmt.Println()
-	fmt.Println(cyan("╔════════════════════════════════════════╗"))
-	fmt.Println(cyan("║") + magenta("   🐱 KittyShell - Futuristic CLI   ") + cyan("║"))
-	fmt.Println(cyan("║") + magenta("        Welcome, Commander!         ") + cyan("║"))
-	fmt.Println(cyan("╚════════════════════════════════════════╝"))
+	// 3D beveled top border with highlight
+	fmt.Print(lightCyan("╔") + white("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╗\n"))
+	
+	// 3D logo section with beveled sides
+	fmt.Print(lightCyan("║") + darkCyan(" ") + white("▄▄") + cyan("███████████████████████████████████████████████████████") + white("▄▄") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + white("██") + cyan("███  ██  ███  ████████  ███  ██   ██  █████   ███  ███") + white("██") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + white("██") + cyan("██   ██  ██    ██        ██   ████ ██  ██  ██  ██      ") + white("██") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + white("██") + cyan("██   ██  ██    ██████    ██   ██ ██ ██  █████   ███    ") + white("██") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + white("██") + cyan("██   ██  ██    ██        ██   ██  ███   ██  ██    ███  ") + white("██") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + white("▀▀") + cyan("███████████████████████████████████████████████████████") + white("▀▀") + darkCyan(" ") + lightCyan("║\n"))
+	
+	// Info section with 3D depth
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("                                                               ") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("                 v1.0  ·  Futuristic CLI Shell                  ") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + yellow("                                                               ") + darkCyan(" ") + lightCyan("║\n"))
+	
+	// 3D separator with beveled edges
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
+	
+	// Instructions with highlight
+	fmt.Print(lightCyan("║") + darkCyan(" ") + cyan(" ▶ Press Ctrl+H for help  │  Type 'help' for commands           ") + darkCyan(" ") + lightCyan("║\n"))
+	
+	// 3D beveled bottom border with shadow
+	fmt.Print(lightCyan("╚") + gray("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╝\n"))
 	fmt.Println()
 }
 
@@ -64,7 +88,9 @@ func runShell() {
 func printPrompt() {
 	wd, _ := os.Getwd()
 	shortPath := shortenPath(wd)
-	fmt.Print(cyan("kitty") + magenta("@") + green(shortPath) + magenta(" ❯ "))
+	// 3D beveled prompt with light blocks for highlight
+	fmt.Print(lightCyan("╭") + white("▀") + lightCyan("─") + white("▀") + cyan(" ") + green(shortPath) + cyan(" ") + white("▀") + lightCyan("─") + white("▀") + lightCyan("╮\n"))
+	fmt.Print(lightCyan("╰") + white("▄") + lightCyan("→ "))
 }
 
 func shortenPath(path string) string {
@@ -198,22 +224,24 @@ func clearScreen() {
 
 func printHelp() {
 	fmt.Println()
-	fmt.Println(cyan("╔═══════════════════════════════════════════════════════════════╗"))
-	fmt.Println(cyan("║") + magenta("                  KittyShell - Command Reference                  ") + cyan("║"))
-	fmt.Println(cyan("╚═══════════════════════════════════════════════════════════════╝"))
+	// 3D top border with highlight
+	fmt.Print(lightCyan("╔") + white("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╗\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + magenta("                       COMMAND REFERENCE                          ") + darkCyan(" ") + lightCyan("║\n"))
+	// 3D separator
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
 	fmt.Println()
 
 	categories := map[string][]struct {
 		cmd  string
 		desc string
 	}{
-		"Navigation": {
+		"NAVIGATION": {
 			{"cd <path>", "Change directory"},
 			{"pwd", "Print working directory"},
 			{"ls/dir [path]", "List directory contents"},
 			{"tree [path]", "Display directory tree"},
 		},
-		"File Operations": {
+		"FILE OPERATIONS": {
 			{"touch <file>", "Create a new file"},
 			{"cat/type <file>", "Display file contents"},
 			{"cp/copy <src> <dst>", "Copy files"},
@@ -222,14 +250,14 @@ func printHelp() {
 			{"rmdir <dir>", "Remove empty directory"},
 			{"rm <file>", "Delete file"},
 		},
-		"Utilities": {
+		"UTILITIES": {
 			{"echo <text>", "Print text"},
 			{"find <path> <name>", "Search for files"},
 			{"grep <text> <file>", "Search in file"},
 			{"wc <file>", "Count lines/words/chars"},
 			{"history", "Show command history"},
 		},
-		"System Info": {
+		"SYSTEM INFO": {
 			{"whoami", "Show current user"},
 			{"hostname", "Show computer name"},
 			{"date", "Show current date"},
@@ -238,17 +266,17 @@ func printHelp() {
 			{"ipconfig", "Show IP configuration"},
 			{"tasklist", "List running processes"},
 		},
-		"Archives": {
+		"ARCHIVES": {
 			{"zip <dst> <files>", "Create zip archive"},
 			{"unzip/extract <file>", "Extract zip archive"},
 		},
-		"Network": {
+		"NETWORK": {
 			{"ping <host>", "Ping a host"},
 		},
-		"Process": {
+		"PROCESS": {
 			{"kill <pid>", "Terminate process by ID"},
 		},
-		"Other": {
+		"OTHER": {
 			{"help", "Show this help message"},
 			{"clear/cls", "Clear screen"},
 			{"exit/quit", "Exit the shell"},
@@ -256,19 +284,32 @@ func printHelp() {
 	}
 
 	for category, commands := range categories {
-		fmt.Println(blue("▶ " + category))
+		fmt.Print(lightCyan("║") + darkCyan(" ") + blue("▌ "+category) + lightCyan("\n"))
 		for _, c := range commands {
-			fmt.Printf("  %s%-30s%s %s\n", magenta("["), yellow(c.cmd), magenta("]"), green(c.desc))
+			fmt.Printf("%s%s%s%-30s %s%s\n", lightCyan("║"), darkCyan(" "), yellow(c.cmd), "", green(c.desc), lightCyan(""))
 		}
 		fmt.Println()
 	}
+	// 3D separator with highlight
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + yellow("  💡 Pro tip: Use Ctrl+C to cancel any command safely           ") + darkCyan(" ") + lightCyan("║\n"))
+	// 3D bottom border with shadow
+	fmt.Print(lightCyan("╚") + gray("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╝\n"))
+	fmt.Println()
 }
 
 func printExit() {
 	fmt.Println()
-	fmt.Println(cyan("╔════════════════════════════════════════╗"))
-	fmt.Println(cyan("║") + magenta("   Thanks for using KittyShell! 👋    ") + cyan("║"))
-	fmt.Println(cyan("╚════════════════════════════════════════╝"))
+	// 3D top border with highlight
+	fmt.Print(lightCyan("╔") + white("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╗\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("                                                               ") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("              Thank you for using KittyShell! 👋                 ") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("                                                               ") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + yellow("           Your session productivity stats:                    ") + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + yellow("           Commands executed: " + strconv.Itoa(len(commandHistory))) + yellow(strings.Repeat(" ", 32)) + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("                                                               ") + darkCyan(" ") + lightCyan("║\n"))
+	// 3D bottom border with shadow
+	fmt.Print(lightCyan("╚") + gray("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╝\n"))
 	fmt.Println()
 }
 
@@ -282,130 +323,139 @@ func handleLS(parts []string) {
 
 	entries, err := os.ReadDir(path)
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 
 	fmt.Println()
+	// 3D top border with beveled highlight
+	fmt.Print(lightCyan("╭") + white("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╮\n"))
+	fmt.Print(lightCyan("│") + darkCyan(" ") + magenta("  TYPE") + darkCyan(" ") + lightCyan("│") + magenta("  NAME") + darkCyan("                    ") + lightCyan("│") + magenta("  SIZE") + darkCyan("          ") + lightCyan("│\n"))
+	// 3D separator
+	fmt.Print(lightCyan("├") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("┤\n"))
+
 	for _, entry := range entries {
 		if entry.IsDir() {
-			fmt.Printf("  %s%-40s%s\n", cyan("[DIR]"), magenta(entry.Name()), "")
+			fmt.Printf("%s%s %s %-45s%s %s\n", lightCyan("│"), darkCyan(" "), blue("DIR "), magenta(entry.Name()+"/"), darkCyan(" "), lightCyan("│"))
 		} else {
 			info, _ := entry.Info()
-			fmt.Printf("  %s%-40s%s %s\n", green("[FILE]"), entry.Name(), yellow(formatSize(info.Size())), "")
+			sizeStr := yellow(formatSize(info.Size()))
+			fmt.Printf("%s%s %s %-45s%s %s\n", lightCyan("│"), darkCyan(" "), green("FILE"), entry.Name(), sizeStr, lightCyan("│"))
 		}
 	}
+	// 3D bottom border with shadow
+	fmt.Print(lightCyan("╰") + gray("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╯\n"))
 	fmt.Println()
 }
 
 func handleEcho(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: echo requires text"))
+		fmt.Println(red("ERROR: echo requires text"))
 		return
 	}
 	text := strings.Join(parts[1:], " ")
-	fmt.Println(cyan(text))
+	fmt.Println(text)
 }
 
 func handleMkdir(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: mkdir requires a directory name"))
+		fmt.Println(red("ERROR: mkdir requires a directory name"))
 		return
 	}
 	err := os.Mkdir(parts[1], 0755)
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
-	fmt.Println(green("✓ Directory created: " + parts[1]))
+	fmt.Println(green("✓ Created directory: " + parts[1]))
 }
 
 func handleRmdir(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: rmdir requires a directory name"))
+		fmt.Println(red("ERROR: rmdir requires a directory name"))
 		return
 	}
 	err := os.Remove(parts[1])
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
-	fmt.Println(green("✓ Directory removed: " + parts[1]))
+	fmt.Println(green("✓ Removed directory: " + parts[1]))
 }
 
 func handleRm(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: rm requires a filename"))
+		fmt.Println(red("ERROR: rm requires a filename"))
 		return
 	}
 	err := os.Remove(parts[1])
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
-	fmt.Println(green("✓ File deleted: " + parts[1]))
+	fmt.Println(green("✓ Deleted file: " + parts[1]))
 }
 
 func handleCopy(parts []string) {
 	if len(parts) < 3 {
-		fmt.Println(red("Error: copy requires source and destination"))
+		fmt.Println(red("ERROR: copy requires source and destination"))
 		return
 	}
 	src, dst := parts[1], parts[2]
 
 	data, err := os.ReadFile(src)
 	if err != nil {
-		fmt.Println(red("Error reading source: " + err.Error()))
+		fmt.Println(red("ERROR reading source: " + err.Error()))
 		return
 	}
 
 	err = os.WriteFile(dst, data, 0644)
 	if err != nil {
-		fmt.Println(red("Error writing destination: " + err.Error()))
+		fmt.Println(red("ERROR writing destination: " + err.Error()))
 		return
 	}
-	fmt.Println(green("✓ File copied: " + src + " → " + dst))
+	fmt.Println(green("✓ Copied: " + src + " → " + dst))
 }
 
 func handleMove(parts []string) {
 	if len(parts) < 3 {
-		fmt.Println(red("Error: move requires source and destination"))
+		fmt.Println(red("ERROR: move requires source and destination"))
 		return
 	}
 	src, dst := parts[1], parts[2]
 
 	err := os.Rename(src, dst)
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
-	fmt.Println(green("✓ File moved: " + src + " → " + dst))
+	fmt.Println(green("✓ Moved: " + src + " → " + dst))
 }
 
 func handleTouch(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: touch requires a filename"))
+		fmt.Println(red("ERROR: touch requires a filename"))
 		return
 	}
 
 	file, err := os.Create(parts[1])
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 	defer file.Close()
-	fmt.Println(green("✓ File created: " + parts[1]))
+	fmt.Println(green("✓ Created file: " + parts[1]))
 }
 
 func handleCat(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: cat requires a filename"))
+		fmt.Println(red("ERROR: cat requires a filename"))
 		return
 	}
 
 	data, err := os.ReadFile(parts[1])
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 	fmt.Println(string(data))
@@ -414,17 +464,17 @@ func handleCat(parts []string) {
 func handleWhoami() {
 	user, err := user.Current()
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 	fmt.Println(cyan("User: " + user.Username))
-	fmt.Println(cyan("UID: " + user.Uid))
+	fmt.Println(cyan("UID:  " + user.Uid))
 }
 
 func handleHostname() {
 	hostname, err := os.Hostname()
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 	fmt.Println(cyan("Hostname: " + hostname))
@@ -444,7 +494,7 @@ func handleEnv() {
 
 func handleFind(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: find requires a path"))
+		fmt.Println(red("ERROR: find requires a path"))
 		return
 	}
 
@@ -462,9 +512,9 @@ func handleFind(parts []string) {
 
 		if pattern == "" || strings.Contains(filePath, pattern) {
 			if d.IsDir() {
-				fmt.Printf("  %s %s\n", cyan("[DIR]"), filePath)
+				fmt.Printf("  %s %s\n", cyan("DIR"), magenta(filePath))
 			} else {
-				fmt.Printf("  %s %s\n", green("[FILE]"), filePath)
+				fmt.Printf("  %s %s\n", cyan("FILE"), filePath)
 			}
 		}
 		return nil
@@ -474,7 +524,7 @@ func handleFind(parts []string) {
 
 func handleGrep(parts []string) {
 	if len(parts) < 3 {
-		fmt.Println(red("Error: grep requires text and filename"))
+		fmt.Println(red("ERROR: grep requires text and filename"))
 		return
 	}
 
@@ -483,37 +533,72 @@ func handleGrep(parts []string) {
 
 	data, err := os.ReadFile(filePath)
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 
 	lines := strings.Split(string(data), "\n")
 	fmt.Println()
+	// 3D top border with beveled highlight
+	fmt.Print(lightCyan("╔") + white("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╗\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + magenta("  Search results for: \""+searchText+"\"") + darkCyan(" ") + lightCyan("║\n"))
+	// 3D separator
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
+	
+	found := 0
 	for i, line := range lines {
 		if strings.Contains(strings.ToLower(line), strings.ToLower(searchText)) {
-			fmt.Printf("  %s Line %d: %s\n", green("✓"), i+1, yellow(line))
+			found++
+			fmt.Printf("%s%s %s%-3d%s  %s%s\n", lightCyan("║"), darkCyan(" "), blue("["), i+1, blue("]"), yellow(line), lightCyan(""))
 		}
 	}
+	
+	if found == 0 {
+		fmt.Print(lightCyan("║") + darkCyan(" ") + yellow("No matches found") + darkCyan(" ") + lightCyan("║\n"))
+	}
+	
+	// 3D separator with highlight
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("  Found: "+strconv.Itoa(found)) + darkCyan(" ") + lightCyan("║\n"))
+	// 3D bottom border with shadow
+	fmt.Print(lightCyan("╚") + gray("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╝\n"))
 	fmt.Println()
 }
 
 func handleHistory() {
 	fmt.Println()
-	for i, cmd := range commandHistory {
-		fmt.Printf("  %s%-4d%s %s\n", magenta("["), i+1, magenta("]"), cyan(cmd))
+	// 3D top border with beveled highlight
+	fmt.Print(lightCyan("╔") + white("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╗\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + magenta("                    COMMAND HISTORY                         ") + darkCyan(" ") + lightCyan("║\n"))
+	// 3D separator
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
+	
+	if len(commandHistory) == 0 {
+		fmt.Print(lightCyan("║") + darkCyan(" ") + yellow("No commands in history") + darkCyan(" ") + lightCyan("║\n"))
+	} else {
+		for i, cmd := range commandHistory {
+			num := fmt.Sprintf("%3d", i+1)
+			fmt.Printf("%s%s %s  %s%s\n", lightCyan("║"), darkCyan(" "), blue(num), cyan(cmd), lightCyan(""))
+		}
 	}
+	
+	// 3D separator with highlight
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + green("  Total: "+strconv.Itoa(len(commandHistory))+" commands") + darkCyan(" ") + lightCyan("║\n"))
+	// 3D bottom border with shadow
+	fmt.Print(lightCyan("╚") + gray("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╝\n"))
 	fmt.Println()
 }
 
 func handleWc(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: wc requires a filename"))
+		fmt.Println(red("ERROR: wc requires a filename"))
 		return
 	}
 
 	data, err := os.ReadFile(parts[1])
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 
@@ -522,9 +607,16 @@ func handleWc(parts []string) {
 	chars := len(data)
 
 	fmt.Println()
-	fmt.Printf("  %sLines%s   : %s\n", cyan("["), cyan("]"), yellow(strconv.Itoa(len(lines))))
-	fmt.Printf("  %sWords%s   : %s\n", cyan("["), cyan("]"), yellow(strconv.Itoa(len(words))))
-	fmt.Printf("  %sChars%s   : %s\n", cyan("["), cyan("]"), yellow(strconv.Itoa(chars)))
+	// 3D top border with beveled highlight
+	fmt.Print(lightCyan("╔") + white("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╗\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + magenta("  File: "+parts[1]) + darkCyan(" ") + lightCyan("║\n"))
+	// 3D separator
+	fmt.Print(lightCyan("╠") + white("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀") + lightCyan("╣\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + cyan("  Lines  : ") + yellow(fmt.Sprintf("%-6d", len(lines))) + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + cyan("  Words  : ") + yellow(fmt.Sprintf("%-6d", len(words))) + darkCyan(" ") + lightCyan("║\n"))
+	fmt.Print(lightCyan("║") + darkCyan(" ") + cyan("  Chars  : ") + yellow(fmt.Sprintf("%-6d", chars)) + darkCyan(" ") + lightCyan("║\n"))
+	// 3D bottom border with shadow
+	fmt.Print(lightCyan("╚") + gray("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄") + lightCyan("╝\n"))
 	fmt.Println()
 }
 
@@ -565,7 +657,7 @@ func printTreeDir(path string, depth int) {
 
 func handleZip(parts []string) {
 	if len(parts) < 3 {
-		fmt.Println(red("Error: zip requires destination and files"))
+		fmt.Println(red("ERROR: zip requires destination and files"))
 		return
 	}
 	dst := parts[1]
@@ -576,7 +668,7 @@ func handleZip(parts []string) {
 			strings.Join(files, ","), dst))
 	err := cmd.Run()
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 	fmt.Println(green("✓ Archive created: " + dst))
@@ -584,7 +676,7 @@ func handleZip(parts []string) {
 
 func handleUnzip(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: unzip requires a filename"))
+		fmt.Println(red("ERROR: unzip requires a filename"))
 		return
 	}
 
@@ -598,7 +690,7 @@ func handleUnzip(parts []string) {
 		fmt.Sprintf(`Expand-Archive -Path %s -DestinationPath %s`, src, dst))
 	err := cmd.Run()
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 	fmt.Println(green("✓ Archive extracted to: " + dst))
@@ -606,7 +698,7 @@ func handleUnzip(parts []string) {
 
 func handlePing(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: ping requires a hostname"))
+		fmt.Println(red("ERROR: ping requires a hostname"))
 		return
 	}
 	executeCommand("cmd", "/c", "ping", parts[1])
@@ -614,13 +706,13 @@ func handlePing(parts []string) {
 
 func handleKill(parts []string) {
 	if len(parts) < 2 {
-		fmt.Println(red("Error: kill requires a process ID"))
+		fmt.Println(red("ERROR: kill requires a process ID"))
 		return
 	}
 	cmd := exec.Command("taskkill", "/PID", parts[1], "/F")
 	err := cmd.Run()
 	if err != nil {
-		fmt.Println(red("Error: " + err.Error()))
+		fmt.Println(red("ERROR: " + err.Error()))
 		return
 	}
 	fmt.Println(green("✓ Process terminated: " + parts[1]))
