@@ -5,6 +5,9 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write   # allow creating releases and uploading assets
+
 jobs:
   build-and-release:
     strategy:
@@ -38,5 +41,4 @@ jobs:
         with:
           files: ${{ matrix.artifact }}
         env:
-          # Use PAT if you created one, otherwise default GITHUB_TOKEN works
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
